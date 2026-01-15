@@ -1,0 +1,180 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.robot-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* La región de arrastre permite mover la ventana */
+  -webkit-app-region: drag;
+}
+
+.robot-image {
+  width: 250px;
+  height: auto;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.robot-image:active {
+  cursor: grabbing;
+}
+
+.robot-image:hover {
+  transform: scale(1.05);
+}
+
+.chat-bubble {
+  position: absolute;
+  top: 10px;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 80%;
+  font-size: 14px;
+  color: #333;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease;
+  -webkit-app-region: no-drag;
+}
+
+.robot-container:hover .chat-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chat-window {
+  position: absolute;
+  bottom: 280px;
+  /* Increased to move it up */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 350px;
+  z-index: 9999;
+  /* Ensure it is on top of the robot */
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #eee;
+  /* Ensure drag doesn't interfere with interaction */
+  -webkit-app-region: no-drag;
+}
+
+.chat-header {
+  background: #004A98;
+  /* Example QT color */
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 80%;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #004A98;
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: #f1f1f1;
+  color: #333;
+  border-bottom-left-radius: 2px;
+}
+
+.chat-input-area {
+  padding: 10px;
+  border-top: 1px solid #eee;
+  display: flex;
+  gap: 5px;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  outline: none;
+}
+
+.send-btn {
+  background: #FF6600;
+  /* Example QT accent */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drag-handle {
+  margin-top: -20px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 5px 10px;
+  border-radius: 15px;
+  cursor: move;
+  -webkit-app-region: drag;
+  /* This element allows dragging */
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s;
+  opacity: 0.5;
+}
+
+.robot-container:hover .drag-handle {
+  opacity: 1;
+}
